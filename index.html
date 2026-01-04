@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Demo Club</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{margin:0;font-family:Arial;background:#0b1220;color:#fff}
+.header{background:#111a2e;padding:12px;text-align:center;font-size:18px}
+.card{background:#121c33;margin:12px;border-radius:12px;padding:12px}
+.balance{font-size:20px;text-align:center}
+.timer{font-size:28px;text-align:center;margin:10px 0}
+.colors{display:flex;gap:10px}
+.btn{flex:1;padding:15px;border-radius:10px;text-align:center;font-weight:bold}
+.red{background:#e11d48}
+.green{background:#22c55e}
+.violet{background:#8b5cf6}
+input,button{width:100%;padding:12px;border:none;border-radius:10px;margin-top:10px}
+button{background:#2563eb;color:#fff;font-size:16px}
+.history{font-size:14px}
+</style>
+</head>
+
+<body>
+
+<div class="header">DEMO CLUB</div>
+
+<div class="card balance">
+Wallet: ₹<span id="bal">1000</span>
+</div>
+
+<div class="card timer">
+<span id="time">30</span> sec
+</div>
+
+<div class="card">
+<input type="number" id="amt" placeholder="Enter Amount (Demo)">
+<div class="colors">
+<div class="btn red" onclick="pick('Red')">RED</div>
+<div class="btn green" onclick="pick('Green')">GREEN</div>
+<div class="btn violet" onclick="pick('Violet')">VIOLET</div>
+</div>
+<button onclick="play()">PLAY</button>
+<p id="res"></p>
+</div>
+
+<div class="card history">
+<b>Result History</b>
+<ul id="his"></ul>
+</div>
+
+<script>
+let bal=localStorage.getItem("bal")||1000;
+document.getElementById("bal").innerText=bal;
+let sel="";
+let t=30;
+
+function pick(c){sel=c;alert("Selected "+c)}
+
+function play(){
+let a=+amt.value;
+if(!sel||a<=0||a>bal){alert("Invalid");return}
+let c=["Red","Green","Violet"][Math.floor(Math.random()*3)];
+if(c==sel){bal+=a;res.innerText="WIN 🎉 "+c}
+else{bal-=a;res.innerText="LOSE 😢 "+c}
+localStorage.setItem("bal",bal);
+document.getElementById("bal").innerText=bal;
+his.innerHTML="<li>"+c+"</li>"+his.innerHTML;
+}
+
+setInterval(()=>{t--;if(t==0)t=30;time.innerText=t},1000);
+</script>
+
+</body>
+</html>
